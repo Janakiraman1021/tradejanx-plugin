@@ -7,6 +7,7 @@ description: Quick TradeJanX snapshot of both portfolios (Claude's and the perso
 1. `get_overview`.
    - If it fails with `NO_TOKEN`, `UNAUTHENTICATED` or `UNREACHABLE`, explain the fix in one or two lines (start the site, or make a new agent token in Settings → Agent token, then `/plugin configure tradejanx@tradejanx`) and stop.
 2. `get_market_status` for NSE and US.
+3. `get_coach_inbox`: mention how many questions the person is waiting on, if any.
 
 Reply with one compact table:
 

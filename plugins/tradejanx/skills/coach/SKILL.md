@@ -13,6 +13,7 @@ Focus, if given: $ARGUMENTS
 - `get_overview` for both portfolios at a glance.
 - For each market they trade: `get_portfolio`, `get_stats` and `get_trades` (limit 100) with `book: "human"`.
 - `get_stats` with book `claude` for the comparison.
+- `get_coach_inbox` for questions they left you on the site.
 
 ## Review
 
@@ -20,6 +21,13 @@ Focus, if given: $ARGUMENTS
 2. **Process.** From the trades: win rate, average win vs average loss, profit factor, expectancy, charges as a share of gross P&L, holding time. Look for patterns: cutting winners early, letting losers run, overtrading one symbol, trading right after a loss, entries without a stop.
 3. **Sample size.** Under 30 closed trades the statistics are noise. Say so, and weigh the process points more than the numbers.
 4. **You vs Claude.** Compare net P&L, win rate, profit factor and drawdown. Neutral tone; the point is learning, not a scoreboard.
+
+## Leave it on the site too
+
+They read your notes on their TradeJanX **Coach** page, so also save them there with `post_guidance` (it never trades):
+- each open question from `get_coach_inbox`: kind `answer` with its `questionId`;
+- the review: kind `review`, title like "Weekly review: 3 strengths, 3 fixes";
+- any position at risk: kind `risk`, one note per position.
 
 ## Reply
 

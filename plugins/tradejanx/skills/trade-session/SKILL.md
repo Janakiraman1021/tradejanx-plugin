@@ -25,6 +25,10 @@ Market for this session: $ARGUMENTS. If none was given, check both with `get_mar
    - Stop placing orders when the server returns `AGENT_LIMIT`, `RISK_LIMIT` or `INSUFFICIENT_FUNDS`. Report each refusal as it came.
 4. **Manage.** For Claude's open positions, check the strategy's exit rule. Close with `close_position` (with a reason in notes) or tighten with `modify_position`.
 5. **Finish.** `finish_session` with a 1–3 line summary: symbols scanned, entries, exits, notable refusals.
+6. **Teach the person.** They see your notes on their Coach page in TradeJanX.
+   - `post_guidance` with kind `brief` (and the market): what the market and the watchlist looked like, which setups matched the rules and why (the actual indicator numbers), what you did, and how they could spot the same setup themselves. Keep it short and educational.
+   - `get_portfolio` with `book: "human"`. If one of **their** positions has no stop-loss, is past its stop, or is bigger than about 20% of equity, `post_guidance` kind `risk` explaining the issue and the rule that fixes it. You can't change their positions; you only point it out.
+   - `get_coach_inbox`: answer each open question with `post_guidance` (pass `questionId`), plainly and with numbers.
 
 ## Report back
 

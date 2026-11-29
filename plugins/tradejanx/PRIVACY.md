@@ -10,7 +10,7 @@ This plugin connects Claude to **the TradeJanX site whose address you enter** wh
 
 - **To your TradeJanX site only**, at `<your TradeJanX address>/api/mcp`:
   - your **agent token**, in the `Authorization` header of every request
-  - the **tool requests Claude makes**: which prices, candles or indicators to fetch, which portfolio to read, and the details of virtual orders (market, symbol, side, quantity, prices, and the notes explaining each order)
+  - the **tool requests Claude makes**: which prices, candles or indicators to fetch, which portfolio to read, the details of virtual orders (market, symbol, side, quantity, prices, and the notes explaining each order), and the **coaching notes** Claude writes for you (title, text, symbols)
 - **Nothing is sent anywhere else.** No telemetry, analytics, crash reports or third-party services.
 
 ## What it reads and stores on your computer

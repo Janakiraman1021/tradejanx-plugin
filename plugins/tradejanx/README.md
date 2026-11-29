@@ -46,19 +46,20 @@ Then run `/tradejanx:status` to check the connection.
 | --- | --- |
 | `/tradejanx:status` | Both portfolios on both markets, whether markets are open, and whether the agent is allowed to trade |
 | `/tradejanx:trade-session NSE` | One disciplined session in Claude's portfolio: scan the watchlist, apply the active strategy, size by risk, set stop-loss and target, log a summary |
-| `/tradejanx:coach` | Reviews your own portfolio and trades and gives specific feedback. Read only: it places no orders for you |
+| `/tradejanx:coach` | Reviews your own portfolio and trades, answers the questions you left on the site, and saves its feedback to your Coach page. It places no orders for you |
 
 You can also ask in plain words, like "show Claude's open positions" or "how am I doing compared with Claude?".
 
-## Tools (18)
+## Tools (20)
 
 - **Market data:** `get_market_status`, `search_instruments`, `get_quote`, `get_quotes`, `get_candles`, `get_indicators`
 - **Portfolios (read either one):** `get_portfolio`, `get_orders`, `get_trades`, `get_stats`, `get_overview`, `get_agent_settings`
 - **Trading (Claude's portfolio only):** `start_session`, `place_order`, `cancel_order`, `close_position`, `modify_position`, `finish_session`
+- **Coaching (notes on your Coach page, never trades):** `get_coach_inbox`, `post_guidance`
 
 ## Safety
 
-- **Your money can't be touched.** Requests that read your portfolio carry a "read only" marker, and the TradeJanX server refuses any change made that way. Orders only ever go to Claude's own portfolio.
+- **Your money can't be touched.** Requests to your portfolio carry a "read only" marker, and the TradeJanX server refuses any change made that way. The one thing Claude may add there is a coaching note on your Coach page. Orders only ever go to Claude's own portfolio.
 - **You stay in charge.** The **kill switch** on the site's Agent page blocks all agent orders at once. The server also enforces limits per session and per trade.
 - **Every order is explained.** Each order needs notes saying the setup and the reason, so they show on the site.
 - **No advice.** Results are simulated and are not investment advice.

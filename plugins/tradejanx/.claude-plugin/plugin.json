@@ -1,8 +1,8 @@
 {
   "name": "tradejanx",
   "displayName": "TradeJanX",
-  "version": "1.1.0",
-  "description": "Connect Claude to your TradeJanX paper-trading account. Claude trades its own virtual Claude portfolio and can review (never change) your Human portfolio. Virtual money only.",
+  "version": "1.2.0",
+  "description": "Connect Claude to your TradeJanX paper-trading account. Claude trades its own virtual Claude portfolio, and coaches you on yours with notes on your Coach page (it never trades your portfolio). Virtual money only.",
   "author": {
     "name": "TradeJanX"
   },
