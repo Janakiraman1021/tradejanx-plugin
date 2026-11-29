@@ -13,20 +13,19 @@ TradeJanX is a paper-trading site for NSE (India) and US stocks. It uses real ma
 
 - A TradeJanX account you can reach from this computer (your own server, or a hosted TradeJanX site).
 - An **agent token**: on the site, **Settings → Agent token → Make new token**.
-- Node.js 18 or later (Claude Code already includes what it needs to run it).
 
 ## Install
 
 In Claude Code (2.1.275 or later):
 
 ```
-/plugin install tradejanx --marketplace <your-github-name>/tradejanx-plugin
+/plugin install tradejanx --marketplace Janakiraman1021/tradejanx-plugin
 ```
 
 Or from a terminal:
 
 ```
-claude plugin marketplace add <your-github-name>/tradejanx-plugin
+claude plugin marketplace add Janakiraman1021/tradejanx-plugin
 claude plugin install tradejanx@tradejanx
 ```
 
@@ -66,8 +65,9 @@ You can also ask in plain words, like "show Claude's open positions" or "how am 
 
 ## What this plugin runs, sends and stores
 
-- **Runs:** one local process, `server/tradejanx-mcp.mjs` (plain Node.js, no dependencies, nothing downloaded). Claude Code starts it.
-- **Sends:** HTTPS (or HTTP for a local site) requests only to the TradeJanX address you configured, under `/api/v1/`, with your agent token in the `Authorization` header. Nothing else is contacted. There is no telemetry or analytics.
+- **Runs:** nothing on your computer. The plugin contains no scripts or programs: only skills (instructions for Claude) and the address of a remote MCP server.
+- **Connects to:** one remote MCP server, `<your TradeJanX address>/api/mcp`, which is part of the TradeJanX site you configured. Claude Code sends your agent token to it in the `Authorization` header. Nothing else is contacted, and there is no telemetry or analytics.
+- **What that server does:** each tool call becomes a normal TradeJanX API request made with your token: reading prices and portfolios, or placing virtual orders in Claude's portfolio. All the site's limits and the kill switch apply.
 - **Stores:** nothing on disk. Claude Code keeps the address in its settings and the token in your system's secure credential store.
 - **Reads:** no local files.
 
@@ -80,6 +80,10 @@ You can also ask in plain words, like "show Claude's open positions" or "how am 
 | `UNREACHABLE` | The site isn't running at that address, or the address is wrong |
 | `AGENT_DISABLED` | The kill switch is on. Turn the agent back on in TradeJanX → Agent |
 | `READ_ONLY` | Something tried to change your own portfolio. Claude can only read it |
+
+## Privacy
+
+See the [Privacy policy](PRIVACY.md): what is sent where (only to your TradeJanX site), and what is stored.
 
 ## License
 

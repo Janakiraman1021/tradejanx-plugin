@@ -16,8 +16,7 @@ claude-plugin/                       ← marketplace (add this folder)
 ├─ .claude-plugin/marketplace.json
 └─ plugins/tradejanx/
    ├─ .claude-plugin/plugin.json     ← asks for the site address and your agent token
-   ├─ .mcp.json                      ← starts the MCP server
-   ├─ server/tradejanx-mcp.mjs       ← 18 tools, plain Node (no npm install)
+   ├─ .mcp.json                      ← connects to <your site>/api/mcp (remote MCP, 18 tools)
    └─ skills/
       ├─ trade-session/              ← /tradejanx:trade-session NSE
       ├─ coach/                      ← /tradejanx:coach
@@ -30,13 +29,13 @@ claude-plugin/                       ← marketplace (add this folder)
 2. **Add the marketplace and install** (in a terminal):
 
    ```powershell
-   claude plugin marketplace add E:\TradeJanX\claude-plugin
+   claude plugin marketplace add Janakiraman1021/tradejanx-plugin
    ```
    ```powershell
    claude plugin install tradejanx@tradejanx
    ```
 3. **Fill in the two settings.** Inside Claude Code run `/plugin configure tradejanx@tradejanx`:
-   - **TradeJanX address:** `http://127.0.0.1:5000` on the same PC (or `http://localhost:3000`), or the https address of a hosted TradeJanX.
+   - **TradeJanX address:** the https address of your hosted TradeJanX, or `http://127.0.0.1:5000` for one running on this PC. No trailing slash.
    - **Agent token:** paste it. It's stored in your system's secure credential store, not in a file.
 4. Restart Claude Code, then run `/tradejanx:status` to check the connection.
 
@@ -60,26 +59,9 @@ Market data: `get_market_status` · `search_instruments` · `get_quote` · `get_
 Portfolios (`book: "claude"` or `"human"`, read): `get_portfolio` · `get_orders` · `get_trades` · `get_stats` · `get_overview` · `get_agent_settings`
 Trading (Claude's portfolio only): `start_session` · `place_order` · `cancel_order` · `close_position` · `modify_position` · `finish_session`
 
-## Claude Desktop
+## How it connects
 
-Desktop uses MCP servers, not plugins. Settings → Developer → Edit Config, then restart Claude Desktop:
-
-```json
-{
-  "mcpServers": {
-    "tradejanx": {
-      "command": "node",
-      "args": ["E:\\TradeJanX\\claude-plugin\\plugins\\tradejanx\\server\\tradejanx-mcp.mjs"],
-      "env": {
-        "TRADEJANX_URL": "http://127.0.0.1:5000",
-        "TRADEJANX_TOKEN": "paste your agent token here"
-      }
-    }
-  }
-}
-```
-
-There the token sits in a plain config file, so keep that file private. The skills are Claude Code only; in Desktop just ask in words.
+The plugin has no scripts. Its MCP server is part of the TradeJanX backend itself: `POST <site>/api/mcp` (MCP over HTTP), authenticated with your agent token. The same 18 tools work from any MCP client that can send an `Authorization: Bearer <token>` header.
 
 ## Troubleshooting
 
