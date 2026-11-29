@@ -1,7 +1,7 @@
 {
   "name": "tradejanx",
   "displayName": "TradeJanX",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "description": "Connect Claude to your TradeJanX paper-trading account. Claude trades its own virtual Claude portfolio, and coaches you on yours with notes on your Coach page (it never trades your portfolio). Virtual money only.",
   "author": {
     "name": "TradeJanX"
@@ -20,8 +20,8 @@
     "site_url": {
       "type": "string",
       "title": "TradeJanX address",
-      "description": "Your TradeJanX site's https address, without a trailing slash, e.g. https://tradejanx.example.com. For a TradeJanX running on this PC use http://127.0.0.1:5000.",
-      "default": "https://tradejanx.example.com",
+      "description": "Your TradeJanX site's https address, without a trailing slash, e.g. https://trade-jan-x-31nm.vercel.app. For a TradeJanX running on this PC use http://127.0.0.1:5000.",
+      "default": "https://trade-jan-x-31nm.vercel.app",
       "required": true
     },
     "agent_token": {

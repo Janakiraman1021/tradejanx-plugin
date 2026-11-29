@@ -35,7 +35,7 @@ claude-plugin/                       ← marketplace (add this folder)
    claude plugin install tradejanx@tradejanx
    ```
 3. **Fill in the two settings.** Inside Claude Code run `/plugin configure tradejanx@tradejanx`:
-   - **TradeJanX address:** the https address of your hosted TradeJanX, or `http://127.0.0.1:5000` for one running on this PC. No trailing slash.
+   - **TradeJanX address:** the hosted TradeJanX `https://trade-jan-x-31nm.vercel.app` (the default), or `http://127.0.0.1:5000` for one running on this PC. No trailing slash.
    - **Agent token:** paste it. It's stored in your system's secure credential store, not in a file.
 4. Restart Claude Code, then run `/tradejanx:status` to check the connection.
 

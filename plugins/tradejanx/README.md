@@ -35,7 +35,7 @@ After installing, Claude Code asks for two settings (or run `/plugin configure t
 
 | Setting | What to enter |
 | --- | --- |
-| TradeJanX address | Your site's address, e.g. `https://tradejanx.example.com`, or `http://127.0.0.1:5000` for a site on the same PC |
+| TradeJanX address | Your site's address, e.g. `https://trade-jan-x-31nm.vercel.app` (the hosted TradeJanX), or `http://127.0.0.1:5000` for a site on the same PC |
 | Agent token | The token from Settings. It's stored in your system's secure credential store. |
 
 Then run `/tradejanx:status` to check the connection.
