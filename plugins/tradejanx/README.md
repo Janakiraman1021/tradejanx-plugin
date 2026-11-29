@@ -1,0 +1,86 @@
+# TradeJanX for Claude
+
+Connects Claude to a [TradeJanX](#what-tradejanx-is) paper-trading account. Claude gets its **own virtual portfolio** to trade, and can **read (never change)** your portfolio to coach you. Everything is virtual money: TradeJanX never places real orders with any broker.
+
+## What TradeJanX is
+
+TradeJanX is a paper-trading site for NSE (India) and US stocks. It uses real market prices, realistic charges and slippage, and virtual wallets. Each account has two separate portfolios:
+
+- **Human:** the person trades it on the website.
+- **Claude:** only the agent trades it, through this plugin.
+
+## What you need
+
+- A TradeJanX account you can reach from this computer (your own server, or a hosted TradeJanX site).
+- An **agent token**: on the site, **Settings → Agent token → Make new token**.
+- Node.js 18 or later (Claude Code already includes what it needs to run it).
+
+## Install
+
+In Claude Code (2.1.275 or later):
+
+```
+/plugin install tradejanx --marketplace <your-github-name>/tradejanx-plugin
+```
+
+Or from a terminal:
+
+```
+claude plugin marketplace add <your-github-name>/tradejanx-plugin
+claude plugin install tradejanx@tradejanx
+```
+
+## Setup
+
+After installing, Claude Code asks for two settings (or run `/plugin configure tradejanx@tradejanx`):
+
+| Setting | What to enter |
+| --- | --- |
+| TradeJanX address | Your site's address, e.g. `https://tradejanx.example.com`, or `http://127.0.0.1:5000` for a site on the same PC |
+| Agent token | The token from Settings. It's stored in your system's secure credential store. |
+
+Then run `/tradejanx:status` to check the connection.
+
+## Skills
+
+| Command | What it does |
+| --- | --- |
+| `/tradejanx:status` | Both portfolios on both markets, whether markets are open, and whether the agent is allowed to trade |
+| `/tradejanx:trade-session NSE` | One disciplined session in Claude's portfolio: scan the watchlist, apply the active strategy, size by risk, set stop-loss and target, log a summary |
+| `/tradejanx:coach` | Reviews your own portfolio and trades and gives specific feedback. Read only: it places no orders for you |
+
+You can also ask in plain words, like "show Claude's open positions" or "how am I doing compared with Claude?".
+
+## Tools (18)
+
+- **Market data:** `get_market_status`, `search_instruments`, `get_quote`, `get_quotes`, `get_candles`, `get_indicators`
+- **Portfolios (read either one):** `get_portfolio`, `get_orders`, `get_trades`, `get_stats`, `get_overview`, `get_agent_settings`
+- **Trading (Claude's portfolio only):** `start_session`, `place_order`, `cancel_order`, `close_position`, `modify_position`, `finish_session`
+
+## Safety
+
+- **Your money can't be touched.** Requests that read your portfolio carry a "read only" marker, and the TradeJanX server refuses any change made that way. Orders only ever go to Claude's own portfolio.
+- **You stay in charge.** The **kill switch** on the site's Agent page blocks all agent orders at once. The server also enforces limits per session and per trade.
+- **Every order is explained.** Each order needs notes saying the setup and the reason, so they show on the site.
+- **No advice.** Results are simulated and are not investment advice.
+
+## What this plugin runs, sends and stores
+
+- **Runs:** one local process, `server/tradejanx-mcp.mjs` (plain Node.js, no dependencies, nothing downloaded). Claude Code starts it.
+- **Sends:** HTTPS (or HTTP for a local site) requests only to the TradeJanX address you configured, under `/api/v1/`, with your agent token in the `Authorization` header. Nothing else is contacted. There is no telemetry or analytics.
+- **Stores:** nothing on disk. Claude Code keeps the address in its settings and the token in your system's secure credential store.
+- **Reads:** no local files.
+
+## Troubleshooting
+
+| Message | Fix |
+| --- | --- |
+| `NO_TOKEN` | Run `/plugin configure tradejanx@tradejanx` and paste your agent token |
+| `UNAUTHENTICATED` | The token was replaced on the site. Make a new one and configure again |
+| `UNREACHABLE` | The site isn't running at that address, or the address is wrong |
+| `AGENT_DISABLED` | The kill switch is on. Turn the agent back on in TradeJanX → Agent |
+| `READ_ONLY` | Something tried to change your own portfolio. Claude can only read it |
+
+## License
+
+MIT. See [LICENSE](LICENSE).

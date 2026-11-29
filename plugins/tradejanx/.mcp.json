@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "tradejanx": {
+      "command": "node",
+      "args": ["${CLAUDE_PLUGIN_ROOT}/server/tradejanx-mcp.mjs"],
+      "env": {
+        "TRADEJANX_URL": "${user_config.site_url}",
+        "TRADEJANX_TOKEN": "${user_config.agent_token}"
+      }
+    }
+  }
+}

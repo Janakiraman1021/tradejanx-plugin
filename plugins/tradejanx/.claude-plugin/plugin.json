@@ -1,0 +1,27 @@
+{
+  "name": "tradejanx",
+  "displayName": "TradeJanX",
+  "version": "1.0.0",
+  "description": "Connect Claude to your TradeJanX paper-trading account. Claude trades its own virtual Claude portfolio and can review (never change) your Human portfolio. Virtual money only.",
+  "author": {
+    "name": "TradeJanX"
+  },
+  "license": "MIT",
+  "keywords": ["trading", "paper-trading", "nse", "stocks"],
+  "userConfig": {
+    "site_url": {
+      "type": "string",
+      "title": "TradeJanX address",
+      "description": "Where your TradeJanX runs. On the same PC: http://127.0.0.1:5000. For a hosted site, its https address.",
+      "default": "http://127.0.0.1:5000",
+      "required": true
+    },
+    "agent_token": {
+      "type": "string",
+      "title": "Agent token",
+      "description": "From TradeJanX → Settings → Agent token → Make new token. It lets Claude trade only Claude's portfolio in your account.",
+      "sensitive": true,
+      "required": true
+    }
+  }
+}

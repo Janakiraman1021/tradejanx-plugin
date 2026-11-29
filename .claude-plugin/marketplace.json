@@ -1,0 +1,14 @@
+{
+  "name": "tradejanx",
+  "description": "TradeJanX paper-trading plugins for Claude Code",
+  "owner": {
+    "name": "TradeJanX"
+  },
+  "plugins": [
+    {
+      "name": "tradejanx",
+      "source": "./plugins/tradejanx",
+      "description": "Connect Claude to TradeJanX: trade Claude's own virtual portfolio and coach you on yours (view only)."
+    }
+  ]
+}
